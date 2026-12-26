@@ -4,7 +4,7 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://yabalaban.github.io'),
   title: { default: 'Hypomnemata', template: '%s — Hypomnemata' },
-  description: 'Things read, heard, thought, and worth remembering.',
+  description: 'Thoughts, remarks, and bookmarks.',
   authors: [{ name: 'Alexander Balaban' }],
   icons: {
     icon: [{ url: '/favicon.ico' }, { url: '/sun.svg', type: 'image/svg+xml', sizes: 'any' }],
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Hypomnemata',
-    description: 'Things read, heard, thought, and worth remembering.',
+    description: 'Thoughts, remarks, and bookmarks.',
     url: '/',
     type: 'website',
     images: [{ url: '/journal.png', width: 1200, height: 630, alt: 'Hypomnemata by Alexander Balaban' }],

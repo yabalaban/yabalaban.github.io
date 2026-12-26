@@ -10,7 +10,7 @@ export default function Home() {
       <header className="intro">
         <div>
           <h1><span>Hypo<wbr />mnemata</span> <em lang="grc">ὑπομνήματα</em></h1>
-          <p>Things read, heard, thought, and worth remembering.</p>
+          <p>Thoughts, remarks, and bookmarks.</p>
         </div>
         <Image className="tree" src="/assets/windswept-pine.webp" width={960} height={640} alt="" priority />
       </header>
