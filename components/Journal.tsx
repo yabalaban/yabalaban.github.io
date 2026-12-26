@@ -85,8 +85,9 @@ export default function Journal({ entries }: { entries: Entry[] }) {
       </div>
       {view === 'about' ? (
         <section className="bio prose" aria-label="About">
-          <p>I’m Alexander Balaban, a software engineer. Lately I’ve been wondering which parts of my job will matter most as AI makes writing code cheaper.</p>
-          <p>I keep this notebook to share what I’m reading, the questions it raises, and the conversations I keep coming back to.</p>
+          <p>Much of what you’ll find here is the sort of thing I’d bring up over lunch, or promise to send you a link to afterwards.</p>
+          <p>I’m a software engineer at Meta with broad experience across product, infrastructure, and machine learning, now working on the next generation of models.</p>
+          <p>In my free time (if any), I enjoy a good hike, non-fiction books, and playing music.</p>
           <nav className="socials" aria-label="Profiles">
             <a href="https://www.linkedin.com/in/yabalaban/">LinkedIn<svg aria-hidden="true"><use href="#external" /></svg></a>
             <a href="https://x.com/yabalaban">X<svg aria-hidden="true"><use href="#external" /></svg></a>
