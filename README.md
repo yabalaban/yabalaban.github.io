@@ -31,7 +31,7 @@ The build extracts HTTP and HTTPS links in top-level paragraphs for the right ma
 
 ## Bookmarks
 
-Follow [the bookmark ingestion rules](AGENTS.md) to add links to `bookmarks.json`. A blank array is valid. The page groups the combined feed by month and gives each essay a full row. All metadata and artwork are local at build time.
+Follow [the bookmark ingestion rules](AGENTS.md) to add links to `bookmarks.json`. Use the original publication date when the page provides one, falling back to the save date for undated links. A blank array is valid. The page groups the combined feed by month and gives each essay a full row. Use [the illustration prompt](docs/bookmark-art.md) for each card. All metadata and artwork are local at build time.
 
 ## Images
 
