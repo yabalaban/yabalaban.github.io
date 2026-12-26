@@ -84,7 +84,8 @@ export function getArticle(slug: string) {
     if (node.tagName === 'p') {
       visit(node, 'element', link => {
         const { href, title } = link.properties
-        if (link.tagName === 'a' && typeof href === 'string' && /^https?:\/\//i.test(href)) {
+        if (link.tagName !== 'a' || typeof href !== 'string') return
+        if (href.startsWith('/posts/') || /^https?:\/\//i.test(href)) {
           block.links.push({ url: href, title: String(title || text(link) || href) })
         }
       })

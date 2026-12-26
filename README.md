@@ -27,7 +27,7 @@ We can [formalize interfaces](https://modelcontextprotocol.io/ "Model Context Pr
 > A thought about the preceding paragraph.
 ```
 
-The build extracts HTTP and HTTPS links in top-level paragraphs for the right margin. An optional Markdown link title supplies the short label. Otherwise the linked text appears. A blockquote beginning with `[!NOTE]` immediately after a paragraph adds a margin note. On small screens readers can expand notes and sources in place. Second-level headings get section links.
+The right margin lists HTTP and HTTPS links and internal links like `/posts/your-slug/` from top-level paragraphs. An optional Markdown link title supplies the short label. Otherwise the linked text appears. A blockquote beginning with `[!NOTE]` immediately after a paragraph adds a margin note. On small screens readers can expand notes and sources in place. Second-level headings get section links.
 
 ## Bookmarks
 

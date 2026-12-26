@@ -13,7 +13,7 @@ function Passage({ block }: { block: Block }) {
         <summary>{block.note ? (count ? 'Note and ' + label : 'Note') : label}</summary>
         {block.note && <div className="margin-note" dangerouslySetInnerHTML={{ __html: block.note }} />}
         {block.links.map(({ title, url }, i) => (
-          <a href={url} key={i}>{title}&nbsp;<svg aria-hidden="true"><use href="#external" /></svg></a>
+          <a href={url} key={i}>{title}&nbsp;<svg aria-hidden="true"><use href={url.startsWith('/') ? '#arrow' : '#external'} /></svg></a>
         ))}
       </details>
     </div>
