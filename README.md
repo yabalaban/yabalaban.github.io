@@ -1,50 +1,38 @@
-# Alexander Balaban's Blog
+# Hypomnemata · ὑπομνήματα
 
-Personal blog built with Next.js, featuring a minimal technical aesthetic with dark/light theme support.
+Alexander Balaban’s journal of writing and saved links. Next.js exports the journal as static files for GitHub Pages. The deploy workflow publishes pushes to `main`.
 
-## Features
+## Preview
 
-- 🌓 Dark/Light theme toggle
-- 📝 Markdown-based blog posts
-- 🎨 Clean, technical design
-- 📱 Responsive layout
-- 🚀 Static site generation
-- 🔗 Open Graph images
+See the [journal](docs/journal.png), [article](docs/reader.png), and [phone layout](docs/mobile.png).
 
-## Development
+Run `npm ci` and `npm run dev` for local editing. To review the static output, run `npm run build` and then `python3 -m http.server 4174 --bind 127.0.0.1 --directory out`. Open [the local journal](http://127.0.0.1:4174/).
 
-```bash
-# Install dependencies
-npm install
+## Write an essay
 
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-```
-
-## Adding Posts
-
-Create a new `.md` file in the `/posts` directory:
+Create `posts/your-slug.md` with a quoted date. The filename determines the permalink. The excerpt appears in both the feed and the article header.
 
 ```markdown
 ---
-title: "Your Post Title"
-date: "2024-01-15"
-excerpt: "A brief description of your post"
+title: "An essay title"
+date: "2026-02-26"
+excerpt: "A short introduction."
 ---
 
-# Your content here...
+## A section
+
+We can [formalize interfaces](https://modelcontextprotocol.io/ "Model Context Protocol").
+
+> [!NOTE]
+> A thought about the preceding paragraph.
 ```
 
-## Deployment
+The build extracts HTTP and HTTPS links in top-level paragraphs for the right margin. An optional Markdown link title supplies the short label. Otherwise the linked text appears. A blockquote beginning with `[!NOTE]` immediately after a paragraph adds a margin note. On small screens readers can expand notes and sources in place. Second-level headings get section links.
 
-The site is automatically deployed to GitHub Pages via GitHub Actions on every push to `main`.
+## Bookmarks
 
-## Tech Stack
+Follow [the bookmark ingestion rules](AGENTS.md) to add links to `bookmarks.json`. A blank array is valid. The page groups the combined feed by month and gives each essay a full row. All metadata and artwork are local at build time.
 
-- Next.js 14
-- TypeScript
-- Tailwind CSS
-- Markdown parsing with gray-matter and remark
+## Images
+
+The homepage and essays without a custom image use `public/journal.png` for social sharing. To override it, place a 1200 × 630 image in `public/` and add a field such as `image: "/wind.png"` to the frontmatter. The browser and Apple icons live in `public/`. Source Serif 4 is bundled with its [license](public/assets/Source-Serif-LICENSE).

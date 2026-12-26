@@ -1,117 +1,63 @@
-import type { Metadata } from 'next';
-import { getPostData, getAllPostSlugs } from '@/lib/posts';
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { getArticle, getAllPostSlugs } from '@/lib/posts'
+import { Byline } from '@/components/Byline'
+import Reader from '@/components/Reader'
+import ThemeToggle from '@/components/ThemeToggle'
 
-// Generate static paths for all posts
-export async function generateStaticParams() {
-  const slugs = getAllPostSlugs();
-  return slugs.map((slug) => ({
-    slug: slug,
-  }));
+type Props = { params: { slug: string } }
+
+export function generateStaticParams() {
+  return getAllPostSlugs().map(slug => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = await getPostData(params.slug);
-  const url = `https://yabalaban.github.io/posts/${params.slug}`;
-
+export function generateMetadata({ params }: Props): Metadata {
+  const { post } = getArticle(params.slug)
+  const images = [post.image || '/journal.png']
   return {
-    title: `${post.title} — Alexander Balaban`,
+    title: post.title,
     description: post.excerpt,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      url,
-      type: 'article',
-      publishedTime: post.date,
-      authors: ['Alexander Balaban'],
-      siteName: 'Alexander Balaban',
+      title: post.title, description: post.excerpt, images,
+      url: '/posts/' + post.slug + '/', siteName: 'Hypomnemata',
+      type: 'article', publishedTime: post.date, authors: ['Alexander Balaban'],
     },
-    twitter: {
-      card: 'summary',
-      title: post.title,
-      description: post.excerpt,
-    },
-  };
+    twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt, images },
+  }
 }
 
-export default async function Post({ params }: { params: { slug: string } }) {
-  const postData = await getPostData(params.slug);
-
+export default function Post({ params }: Props) {
+  const { post, blocks, sections } = getArticle(params.slug)
   return (
-    <div className="min-h-screen font-mono" style={{ background: 'rgb(var(--bg-primary))', color: 'rgb(var(--text-primary))' }}>
-      {/* Subtle grid background */}
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          backgroundImage: 'linear-gradient(rgb(var(--text-primary)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--text-primary)) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-          opacity: 'var(--grid-opacity)'
-        }}
-      />
-
-      <div className="relative max-w-4xl mx-auto px-6 py-16">
-        {/* Back link */}
-        <a
-          href="/"
-          className="inline-flex items-center gap-2 text-xs transition-colors mb-12 border px-4 py-2 rounded back-link"
-        >
-          <span>←</span>
-          <span>Back to posts</span>
-        </a>
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              "headline": postData.title,
-              "description": postData.excerpt,
-              "datePublished": postData.date,
-              "url": `https://yabalaban.github.io/posts/${params.slug}`,
-              "author": {
-                "@type": "Person",
-                "name": "Alexander Balaban",
-                "url": "https://yabalaban.github.io"
-              }
-            })
-          }}
-        />
-
-        {/* Article */}
-        <article>
-          <header className="mb-12 pb-8" style={{ borderBottom: '1px solid rgb(var(--border-primary))' }}>
-            <div className="flex items-center gap-3 mb-4">
-              <time className="text-xs font-normal" style={{ color: 'rgb(var(--text-tertiary))' }}>
-                {new Date(postData.date).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: '2-digit',
-                  day: '2-digit'
-                }).replace(/\//g, '.')}
-              </time>
-            </div>
-            <h1 className="text-2xl font-normal leading-tight" style={{ color: 'rgb(var(--text-primary))' }}>
-              {postData.title}
-            </h1>
-          </header>
-
-          {/* Article content */}
-          <div
-            className="prose-custom"
-            dangerouslySetInnerHTML={{ __html: postData.content || '' }}
-          />
-        </article>
-
-        {/* Footer */}
-        <footer className="mt-20 pt-8" style={{ borderTop: '1px solid rgb(var(--border-primary))' }}>
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-xs transition-colors border px-4 py-2 rounded back-link"
-          >
-            <span>←</span>
-            <span>Back to posts</span>
-          </a>
-        </footer>
+    <main id="reader">
+      <div className="bar">
+        <Link className="back" href="/">← Hypomnemata</Link>
+        <Link className="about-link" href="/#about">About</Link>
+        <ThemeToggle />
       </div>
-    </div>
-  );
+      <article>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'BlogPosting',
+          headline: post.title, description: post.excerpt, datePublished: post.date,
+          author: { '@type': 'Person', name: 'Alexander Balaban' },
+          url: 'https://yabalaban.github.io/posts/' + post.slug + '/',
+        }).replace(/</g, '\\u003c') }} />
+        <header>
+          <Byline post={post} full />
+          <h1>{post.title}</h1>
+          <p>{post.excerpt}</p>
+        </header>
+        {sections.length > 1 && (
+          <details className="contents">
+            <summary>Contents</summary>
+            <nav aria-label="Article sections">
+              {sections.map(({ id, title }) => <a key={id} href={'#' + id}>{title}</a>)}
+            </nav>
+          </details>
+        )}
+        <Reader blocks={blocks} />
+      </article>
+      <Link className="back" href="/">← Back to the feed</Link>
+    </main>
+  )
 }
