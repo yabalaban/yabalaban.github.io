@@ -24,9 +24,7 @@ I think AI is democratising two of the three immortalities.
 
 As for **virtue**, Pines suggests in [footnote 66][footnote] that what distinguished it from merit may have been the degree of political achievement. In the early Zhou period, establishing virtue could mean founding a dynasty. What it means to establish virtue today is perhaps a question for another note.
 
-But I think AI invites yet another reading of this ancient idea.
-
-This time, everyone can become *immortal*.
+As AI continues on its current trajectory, I suspect more people than ever will become *immortal*.
 
 [zuo]: https://zh.wikisource.org/wiki/春秋左氏傳/襄公#襄公二十四年 "Zuo Zhuan, Duke Xiang, Year 24"
 [pines]: https://yuri-pines-sinology.com/files/religion-historiography.pdf#page=23 "Yuri Pines, Chinese History Writing Between the Sacred and the Secular, pp. 337–338"
