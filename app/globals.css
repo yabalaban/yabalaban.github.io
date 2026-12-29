@@ -287,18 +287,21 @@ footer {
   * { transition: none !important; }
 }
 
-.prose > *, .passage > div { max-width: var(--reading-measure); }
-.with-margin > :not(.passage) { max-width: min(var(--reading-measure), 100% - 12rem); }
-.with-margin .passage {
-  max-width: none;
-  display: grid;
-  grid-template-columns: minmax(0, var(--reading-measure)) minmax(10rem, 1fr);
-  column-gap: 2rem;
-  align-items: start;
+.prose > * { max-width: var(--reading-measure); }
+.with-margin {
+  position: relative;
+  --text-width: min(var(--reading-measure), 100% - 12rem);
 }
+.with-margin > * { max-width: var(--text-width); }
 .margin, .contents { font: var(--label)/1.45 var(--ui); color: var(--muted); }
 .margin { margin-top: .375rem; }
-.with-margin .margin { border-left: 1px solid var(--rule); padding-left: .875rem; }
+.with-margin .margin {
+  position: absolute;
+  left: calc(var(--text-width) + 2rem);
+  right: 0;
+  border-left: 1px solid var(--rule);
+  padding-left: .875rem;
+}
 .with-margin .margin summary { display: none; }
 .margin a, .contents a { display: block; padding-block: .25rem; }
 .margin a:first-of-type { padding-top: 0; }
